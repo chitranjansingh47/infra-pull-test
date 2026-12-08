@@ -1,0 +1,76 @@
+{
+  "id": 4651,
+  "name": "testinginheritance",
+  "description": "",
+  "provider": "gcp",
+  "region": "us-central1",
+  "version": 1,
+  "components": [
+    {
+      "id": "gcp-vpc-1796639859242",
+      "data": {
+        "name": "gcp-vpc-sncslv",
+        "type": "gcp-vpc",
+        "config": {
+          "vpcMode": "existing",
+          "projectId": "concrete-craft-499613-a6",
+          "existingNetworkName": "compute-disk-vpc"
+        },
+        "parentId": null,
+        "isTainted": false,
+        "scalingMode": "none",
+        "nestingLevel": 0,
+        "isConfigValid": true,
+        "deploymentStatus": "destroyed",
+        "hasIncompleteConfig": false,
+        "configModifiedByUser": true
+      },
+      "type": "container",
+      "style": {
+        "width": 1000,
+        "height": 800
+      },
+      "position": {
+        "x": 548.9999771118164,
+        "y": 303.66926765441895
+      }
+    },
+    {
+      "id": "gcp-memorystore-redis-cluster-1796646366385",
+      "data": {
+        "name": "GCP-MEMORYSTORE-REDIS-CLUSTER-js07nu",
+        "type": "gcp-memorystore-redis-cluster",
+        "config": {
+          "name": "hbjhbjhb",
+          "region": "us-central1",
+          "network": "vpc-mukesh-custom",
+          "nodeType": "REDIS_HIGHMEM_MEDIUM",
+          "projectId": "concrete-craft-499613-a6",
+          "shardCount": 1,
+          "replicaCount": 1,
+          "authorizationMode": "AUTH_MODE_DISABLED",
+          "transitEncryptionMode": "TRANSIT_ENCRYPTION_MODE_DISABLED",
+          "deletionProtectionEnabled": false,
+          "zoneDistributionConfig.mode": "MULTI_ZONE"
+        },
+        "parentId": "gcp-vpc-1796639859242",
+        "isTainted": false,
+        "scalingMode": "none",
+        "nestingLevel": 1,
+        "componentType": "gcp-memorystore-redis-cluster",
+        "isConfigValid": true,
+        "validationError": false,
+        "deploymentStatus": "destroyed",
+        "hasIncompleteConfig": false,
+        "configModifiedByUser": true
+      },
+      "type": "cloudComponent",
+      "style": {},
+      "position": {
+        "x": 699.279359368717,
+        "y": 630.8874019174015
+      }
+    }
+  ],
+  "connections": []
+}
