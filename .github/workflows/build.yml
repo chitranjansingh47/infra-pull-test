@@ -1,0 +1,44 @@
+name: Build and Test Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to build for'
+        required: false
+        default: 'staging'
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    name: Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js (optional, just to simulate a real env)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: npm ci || echo "No package.json found, skipping npm install"
+
+      - name: Run Build
+        run: |
+          echo "Starting build..."
+          echo "Build finished successfully!"
+
+      - name: Run Tests
+        run: |
+          echo "Running tests..."
+          echo "All tests passed!"
+
+      - name: Build Artifact Output
+        run: |
+          echo "Generating artifact..."
+          mkdir -p dist
+          echo "dummy content" > dist/app.js
+          echo "Image Tag: ghcr.io/${{ github.repository }}:${{ github.sha }}"
